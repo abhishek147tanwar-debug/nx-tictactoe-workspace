@@ -31,12 +31,22 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'pnpm exec nx run web:preview',
-    url: 'http://localhost:4200',
-    reuseExistingServer: true,
-    cwd: workspaceRoot,
-  },
+  webServer: [
+    {
+      command: 'node ../../dist/apps/api/main.js',
+      url: 'http://localhost:3333/api',
+      reuseExistingServer: true,
+      cwd: import.meta.dirname,
+      stdout: 'pipe',
+    },
+    {
+      command: 'npx vite preview --port 4200 --outDir ../../dist/apps/web',
+      url: 'http://localhost:4200',
+      reuseExistingServer: true,
+      cwd: `${workspaceRoot}/apps/web`,
+      stdout: 'pipe',
+    }
+  ],
   projects: [
     {
       name: 'chromium',

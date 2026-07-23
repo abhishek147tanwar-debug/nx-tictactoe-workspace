@@ -1,8 +1,6 @@
-import { useState } from 'react';
-import {
-  createInitialState,
-  makeMove,
-} from '@tic-tac-toe-monorepo/game-engine';
+import { useState, useEffect } from 'react';
+import { io, Socket } from 'socket.io-client';
+import { createInitialState } from '@tic-tac-toe-monorepo/game-engine';
 import { GameState } from '@tic-tac-toe-monorepo/shared-types';
 import {
   AppContainer,
@@ -14,14 +12,48 @@ import {
 } from '@tic-tac-toe-monorepo/ui';
 
 export function App() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const ROOM_ID = urlParams.get('room') || 'global-room';
+
   const [gameState, setGameState] = useState<GameState>(createInitialState());
+  const [socket, setSocket] = useState<Socket | null>(null);
+  const [isConnected, setIsConnected] = useState(false);
+
+  useEffect(() => {
+    // Connect to the Express API (running on 3333)
+    const newSocket = io('http://localhost:3333');
+    setSocket(newSocket);
+
+    newSocket.on('connect', () => {
+      setIsConnected(true);
+      newSocket.emit('join_room', ROOM_ID);
+    });
+
+    newSocket.on('disconnect', () => {
+      setIsConnected(false);
+    });
+
+    // Listen for state updates broadcasted by the server
+    newSocket.on('game_state_update', (newState: GameState) => {
+      setGameState(newState);
+    });
+
+    return () => {
+      newSocket.close();
+    };
+  }, []);
 
   const handleCellClick = (index: number) => {
-    setGameState(makeMove(gameState, index));
+    // Instead of computing locally, we emit the intent to the server!
+    if (socket && isConnected) {
+      socket.emit('make_move', { roomId: ROOM_ID, index });
+    }
   };
 
   const handleRestart = () => {
-    setGameState(createInitialState());
+    if (socket && isConnected) {
+      socket.emit('restart_game', ROOM_ID);
+    }
   };
 
   return (
@@ -31,18 +63,28 @@ export function App() {
       </Typography>
 
       <Typography variant="status" testId="game-status">
-        {gameState.status === 'playing' && (
+        {!isConnected ? (
+          <span style={{ color: 'orange' }}>
+            Connecting to Multiplayer Server...
+          </span>
+        ) : (
           <>
-            Current Player: <PlayerText player={gameState.currentPlayer} />
+            {gameState.status === 'playing' && (
+              <>
+                Current Player: <PlayerText player={gameState.currentPlayer} />
+              </>
+            )}
+            {gameState.status === 'won' && (
+              <Typography variant="winner">
+                Winner: {gameState.winner}!
+              </Typography>
+            )}
+            {gameState.status === 'draw' && (
+              <Typography variant="winner" style={{ color: 'orange' }}>
+                It's a Draw!
+              </Typography>
+            )}
           </>
-        )}
-        {gameState.status === 'won' && (
-          <Typography variant="winner">Winner: {gameState.winner}!</Typography>
-        )}
-        {gameState.status === 'draw' && (
-          <Typography variant="winner" style={{ color: 'orange' }}>
-            It's a Draw!
-          </Typography>
         )}
       </Typography>
 
@@ -55,14 +97,18 @@ export function App() {
               testId={`cell-${index}`}
               value={cell}
               isWinningCell={isWinningCell}
-              disabled={gameState.status !== 'playing'}
+              disabled={gameState.status !== 'playing' || !isConnected}
               onClick={() => handleCellClick(index)}
             />
           );
         })}
       </Board>
 
-      <Button testId="restart-button" onClick={handleRestart}>
+      <Button
+        testId="restart-button"
+        onClick={handleRestart}
+        disabled={!isConnected}
+      >
         Restart Game
       </Button>
     </AppContainer>

@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 export class TicTacToePage {
   readonly page: Page;
@@ -14,7 +14,11 @@ export class TicTacToePage {
   }
 
   async goto() {
-    await this.page.goto('/');
+    const randomRoom = `test-room-${Math.random().toString(36).substring(7)}`;
+    await this.page.goto(`/?room=${randomRoom}`);
+    await expect(this.gameStatus).not.toContainText('Connecting', {
+      timeout: 15000,
+    });
   }
 
   getCell(index: number): Locator {
