@@ -1,5 +1,6 @@
 {
   "name": "api-e2e",
+  "tags": ["type:e2e", "scope:backend"],
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "implicitDependencies": ["api"],
   "projectType": "application",

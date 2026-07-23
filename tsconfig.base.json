@@ -24,7 +24,10 @@
       "@tic-tac-toe-monorepo/game-engine": [
         "./packages/game-engine/src/index.ts"
       ],
-      "@tic-tac-toe-monorepo/ui": ["./packages/ui/src/index.ts"]
+      "@tic-tac-toe-monorepo/ui": ["./packages/ui/src/index.ts"],
+      "@tic-tac-toe-monorepo/workspace-plugin": [
+        "./workspace-plugin/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]
