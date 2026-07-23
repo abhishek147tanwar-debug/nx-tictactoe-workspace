@@ -3,7 +3,9 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "watch:build": "nx run-many -t build --watch",
+    "watch:test": "nx run-many -t test --watch"
   },
   "private": true,
   "devDependencies": {

@@ -29,4 +29,9 @@ describe('gameEngine', () => {
     expect(state.winner).toBe('X');
     expect(state.winningLine).toEqual([0, 1, 2]);
   });
+
+  it('should verify watch mode works', () => {
+    // This is just a dummy test to trigger Vitest watch mode
+    expect(true).toBe(true);
+  });
 });
