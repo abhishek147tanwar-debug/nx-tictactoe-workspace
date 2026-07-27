@@ -1,10 +1,8 @@
 import React from 'react';
 
-export interface CoolModalProps {
-  // Add props here
-}
+export type CoolModalProps = Record<string, never>;
 
-export const CoolModal: React.FC<CoolModalProps> = (props) => {
+export const CoolModal: React.FC<CoolModalProps> = () => {
   return (
     <div>
       <h1>Welcome to CoolModal!</h1>

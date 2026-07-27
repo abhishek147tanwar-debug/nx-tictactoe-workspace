@@ -1,7 +1,10 @@
 import { ButtonHTMLAttributes } from 'react';
 import styles from './ui.module.css';
 
-export interface CellProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface CellProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'value'
+> {
   value: string | null;
   isWinningCell?: boolean;
   testId?: string;

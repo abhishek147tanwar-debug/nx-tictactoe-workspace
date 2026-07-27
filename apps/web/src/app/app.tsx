@@ -41,7 +41,7 @@ export function App() {
     return () => {
       newSocket.close();
     };
-  }, []);
+  }, [ROOM_ID]);
 
   const handleCellClick = (index: number) => {
     // Instead of computing locally, we emit the intent to the server!

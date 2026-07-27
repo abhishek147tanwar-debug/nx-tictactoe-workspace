@@ -12,6 +12,13 @@ const WINNING_LINES = [
   { name: 'Diagonal 2', line: [2, 4, 6] },
 ];
 
+function pickSafeMove3(safeForX: number[]) {
+  const isWin = WINNING_LINES.some((w) =>
+    w.line.every((c) => [safeForX[0], safeForX[1], safeForX[2]].includes(c)),
+  );
+  return isWin ? safeForX[3] : safeForX[2];
+}
+
 test.describe('Tic-Tac-Toe Win Conditions', () => {
   let gamePage: TicTacToePage;
 
@@ -45,14 +52,8 @@ test.describe('Tic-Tac-Toe Win Conditions', () => {
         (c) => !line.includes(c),
       );
 
-      let safeMove3 = safeForX[2];
       // Ensure X doesn't accidentally win with its 3 filler moves
-      const isWin = WINNING_LINES.some((w) =>
-        w.line.every((c) => [safeForX[0], safeForX[1], safeMove3].includes(c)),
-      );
-      if (isWin) {
-        safeMove3 = safeForX[3];
-      }
+      const safeMove3 = pickSafeMove3(safeForX);
 
       // X: safe[0], O: line[0], X: safe[1], O: line[1], X: safeMove3, O: line[2]
       await gamePage.clickCell(safeForX[0]);
