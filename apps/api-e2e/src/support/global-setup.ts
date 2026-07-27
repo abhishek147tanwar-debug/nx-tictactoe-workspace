@@ -1,4 +1,5 @@
 import { waitForPortOpen } from '@nx/node/utils';
+import { DEFAULT_API_PORT } from '@tic-tac-toe-monorepo/shared-types';
 
 /* eslint-disable */
 var __TEARDOWN_MESSAGE__: string;
@@ -8,7 +9,7 @@ module.exports = async function () {
   console.log('\nSetting up...\n');
 
   const host = process.env.HOST ?? 'localhost';
-  const port = process.env.PORT ? Number(process.env.PORT) : 3000;
+  const port = process.env.PORT ? Number(process.env.PORT) : DEFAULT_API_PORT;
   await waitForPortOpen(port, { host });
 
   // Hint: Use `globalThis` to pass variables to global teardown.

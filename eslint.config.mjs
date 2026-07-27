@@ -50,8 +50,12 @@ export default [
               onlyDependOnLibsWithTags: ['*'],
             },
             {
-              sourceTag: '*',
-              onlyDependOnLibsWithTags: ['*'],
+              sourceTag: 'type:e2e',
+              onlyDependOnLibsWithTags: ['type:app', 'type:util', 'type:types'],
+            },
+            {
+              sourceTag: 'type:tool',
+              onlyDependOnLibsWithTags: ['type:util', 'type:types'],
             },
           ],
         },

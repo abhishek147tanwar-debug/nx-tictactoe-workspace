@@ -5,7 +5,10 @@ import {
   createInitialState,
   makeMove,
 } from '@tic-tac-toe-monorepo/game-engine';
-import { GameState } from '@tic-tac-toe-monorepo/shared-types';
+import {
+  DEFAULT_API_PORT,
+  GameState,
+} from '@tic-tac-toe-monorepo/shared-types';
 
 const app = express();
 const httpServer = createServer(app);
@@ -68,7 +71,7 @@ app.get('/api', (req, res) => {
   res.send({ message: 'Welcome to Tic-Tac-Toe API!' });
 });
 
-const port = process.env.PORT || 3333;
+const port = process.env.PORT || DEFAULT_API_PORT;
 httpServer.listen(port, () => {
   console.log(`Listening at http://localhost:${port}/api`);
 });

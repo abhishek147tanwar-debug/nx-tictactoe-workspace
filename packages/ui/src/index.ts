@@ -8,3 +8,4 @@ export * from './lib/Cell';
 export * from './lib/Board';
 export * from './lib/AppContainer';
 export * from './lib/CoolModal';
+export * from './lib/ScoreBoard';

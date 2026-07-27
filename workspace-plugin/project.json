@@ -3,7 +3,7 @@
   "$schema": "../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "workspace-plugin/src",
   "projectType": "library",
-  "tags": [],
+  "tags": ["type:tool"],
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",
@@ -41,7 +41,7 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "workspace-plugin/jest.config.cts"
+        "jestConfig": "workspace-plugin/jest.config.ts"
       }
     }
   }

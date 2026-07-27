@@ -123,6 +123,31 @@
   border-color: #10b981;
 }
 
+/* ScoreBoard */
+.scoreBoard {
+  display: flex;
+  gap: 24px;
+  background: var(--glass-bg);
+  padding: 16px 24px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-family);
+}
+
+.scoreEntry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
 /* Button */
 .button {
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);

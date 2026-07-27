@@ -1,3 +1,5 @@
+export const DEFAULT_API_PORT = 3333;
+
 export type Player = 'X' | 'O';
 export type CellValue = Player | null;
 export type BoardState = CellValue[]; // 9 cells array

@@ -22,7 +22,10 @@ const baseURL = process.env['BASE_URL'] || 'http://localhost:4200';
  * (.ts/.js/.mts/.mjs/.cts/.cjs).
  */
 export default defineConfig({
-  ...nxE2EPreset(import.meta.dirname, { testDir: './src' }),
+  ...nxE2EPreset(import.meta.dirname, {
+    testDir: './src',
+    generateBlobReports: true,
+  }),
   workers: process.env.CI ? 1 : 2,
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
@@ -45,7 +48,7 @@ export default defineConfig({
       reuseExistingServer: true,
       cwd: `${workspaceRoot}/apps/web`,
       stdout: 'pipe',
-    }
+    },
   ],
   projects: [
     {

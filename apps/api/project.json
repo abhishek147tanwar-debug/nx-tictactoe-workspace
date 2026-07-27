@@ -3,6 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/api/src",
   "projectType": "application",
+  "// targets": "explicit (not inferred) because @nx/js:node has no Nx plugin inference, unlike web/ui's @nx/vite or @nx/webpack",
   "targets": {
     "prune-lockfile": {
       "dependsOn": ["build"],
